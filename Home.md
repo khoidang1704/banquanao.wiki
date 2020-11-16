@@ -14,6 +14,6 @@
 ## CSDL: khách hàng, sản phẩm, hóa đơn,
  + khách hàng : id, makh, tenkh, diacgi, sdt, email
  + sản phẩm : id, masp, ten sp, soluong, loai, hang, gia tien , tinh trang
- + hoa don: id, mahoadon, tensp, tenkh, diachikh, sdtkh, emailkh, ngaymua, sotien
+ + hóa đơn: id, mahoadon, tensp, tenkh, diachikh, sdtkh, emailkh, ngaymua, sotien
  
 
