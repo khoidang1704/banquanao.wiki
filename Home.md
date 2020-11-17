@@ -20,42 +20,80 @@ _ Quản lý theo hãng
 
 # Cơ sở dữ liệu
 ```
-CREATE TABLE `nv4_shop_hoadon` (
+-- Cáº¥u trÃºc báº£ng cho báº£ng `nv4_shop_bill`
+--
+
+CREATE TABLE `nv4_shop_bill` (
   `id` int(11) NOT NULL,
-  `ma_hoa_don` int(11) NOT NULL,
-  `ma_sp` int(50) NOT NULL,
-  `ten_sp` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `ten_kh` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `diachi_kh` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `sdt_kh` int(11) NOT NULL,
-  `email_kh` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `ngay_mua` date NOT NULL,
-  `gia_tien` int(11) NOT NULL
+  `id_bill` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'mÃ£ hÃ³a Ä‘Æ¡n',
+  `id_product` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'mÃ£ sáº£n pháº©m',
+  `name_product` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'tÃªn sáº£n pháº©m',
+  `name_customer` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'tÃªn khÃ¡ch hÃ ng',
+  `address` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'Ä‘á»‹a chá»‰ khÃ¡ch hÃ ng',
+  `phone` int(11) NOT NULL COMMENT 'sá»‘ Ä‘iá»‡n thoáº¡i khÃ¡ch hÃ ng',
+  `email` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'email khÃ¡ch hÃ ng',
+  `date` date NOT NULL COMMENT 'ngÃ y mua sáº£n pháº©m'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Chá»‰ má»¥c cho cÃ¡c báº£ng Ä‘Ã£ Ä‘á»•
+--
+
+--
+-- Chá»‰ má»¥c cho báº£ng `nv4_shop_bill`
+--
+ALTER TABLE `nv4_shop_bill`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT cho cÃ¡c báº£ng Ä‘Ã£ Ä‘á»•
+--
+
+--
+-- AUTO_INCREMENT cho báº£ng `nv4_shop_bill`
+--
+ALTER TABLE `nv4_shop_bill`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+COMMIT;
 
 -- --------------------------------------------------------
 
 --
--- Cáº¥u trÃºc báº£ng cho báº£ng `nv4_sanpham`
+-- Cáº¥u trÃºc báº£ng cho báº£ng `nv4_shop_product`
 --
 
-CREATE TABLE `nv4_shop_sanpham` (
-  `id` int(50) NOT NULL,
-  `ma_sp` int(50) NOT NULL,
-  `ten_sp` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `hang_sp` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `gia_tien` int(50) NOT NULL,
-  `tinh_trang` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `img` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `mo_ta` varchar(250) COLLATE utf8mb4_unicode_ci NOT NULL
+CREATE TABLE `nv4_shop_product` (
+  `id` int(11) NOT NULL,
+  `id_product` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'mÃ£ sáº£n pháº©m',
+  `name_product` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'tÃªn sáº£n pháº©m',
+  `poduct_maker` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'hÃ£ng sáº£n pháº©m',
+  `price` int(11) NOT NULL COMMENT 'giÃ¡ sáº£n pháº©m',
+  `status` int(11) NOT NULL COMMENT 'tÃ¬nh tráº¡ng sáº£n pháº©m',
+  `image` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'áº£nh sáº£n pháº©m',
+  `information` varchar(250) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'thÃ´ng tin sáº£n pháº©m',
+  `details` varchar(350) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'thÃ´ng tin chi tiáº¿t sáº£n pháº©m'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
-
 --
--- Cáº¥u trÃºc báº£ng cho báº£ng `nv4_user`
+-- Chá»‰ má»¥c cho cÃ¡c báº£ng Ä‘Ã£ Ä‘á»•
 --
 
+--
+-- Chá»‰ má»¥c cho báº£ng `nv4_shop_product`
+--
+ALTER TABLE `nv4_shop_product`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT cho cÃ¡c báº£ng Ä‘Ã£ Ä‘á»•
+--
+
+--
+-- AUTO_INCREMENT cho báº£ng `nv4_shop_product`
+--
+ALTER TABLE `nv4_shop_product`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+COMMIT;
 CREATE TABLE `nv4_shop_user` (
   `id` int(11) NOT NULL,
   `ma_kh` int(11) NOT NULL,
@@ -70,20 +108,24 @@ CREATE TABLE `nv4_shop_user` (
 --
 
 --
--- Chá»‰ má»¥c cho báº£ng `nv4_hoadon`
+-- Cáº¥u trÃºc báº£ng cho báº£ng `nv4_shop_user`
 --
-ALTER TABLE `nv4_shop_hoadon`
-  ADD PRIMARY KEY (`id`);
+
+CREATE TABLE `nv4_shop_user` (
+  `id` int(11) NOT NULL,
+  `id_user` int(11) NOT NULL COMMENT 'mÃ£ khÃ¡ch hÃ ng',
+  `name_customer` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'tÃªn khÃ¡ch hÃ ng',
+  `adress` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'Ä‘á»‹a chá»‰ khÃ¡ch hÃ ng',
+  `phone` int(11) NOT NULL COMMENT 'sá»‘ Ä‘iá»‡n thoáº¡i',
+  `email` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT 'email khÃ¡ch hÃ ng'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Chá»‰ má»¥c cho báº£ng `nv4_sanpham`
+-- Chá»‰ má»¥c cho cÃ¡c báº£ng Ä‘Ã£ Ä‘á»•
 --
-ALTER TABLE `nv4_shop_sanpham`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `ma_sp` (`ma_sp`);
 
 --
--- Chá»‰ má»¥c cho báº£ng `nv4_user`
+-- Chá»‰ má»¥c cho báº£ng `nv4_shop_user`
 --
 ALTER TABLE `nv4_shop_user`
   ADD PRIMARY KEY (`id`);
@@ -93,19 +135,7 @@ ALTER TABLE `nv4_shop_user`
 --
 
 --
--- AUTO_INCREMENT cho báº£ng `nv4_hoadon`
---
-ALTER TABLE `nv4_shop_hoadon`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT cho báº£ng `nv4_sanpham`
---
-ALTER TABLE `nv4_shop_sanpham`
-  MODIFY `id` int(50) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT cho báº£ng `nv4_user`
+-- AUTO_INCREMENT cho báº£ng `nv4_shop_user`
 --
 ALTER TABLE `nv4_shop_user`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
